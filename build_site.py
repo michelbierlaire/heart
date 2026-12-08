@@ -344,6 +344,7 @@ def render_index(conferences: list[dict[str, Any]]) -> None:
 
 
 def render_members(members: pd.DataFrame) -> None:
+    member_count = members["university"].nunique()
     rows = []
     for _, m in members.iterrows():
         rows.append(
@@ -359,6 +360,7 @@ def render_members(members: pd.DataFrame) -> None:
 
     body = f"""
 <h1 class="section-title">Members</h1>
+<p class="text-muted mb-3">{member_count} member institutions</p>
 <div class="table-responsive institutional-card">
 <table class="table table-hover align-middle mb-0">
 <thead class="table-light">
