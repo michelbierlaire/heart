@@ -82,7 +82,7 @@
   last_name: Bierlaire
   email: michel.bierlaire@epfl.ch
   url: http://people.epfl.ch/michel.bierlaire
-  unit: epfl_transportation_center
+  unit: epfl_civil_engineering_institute
   active: true
   roles:
   - role: committee_member
@@ -150,7 +150,8 @@
   first_name: Maria
   last_name: Borjesson
   email: maria.borjesson@vti.se
-  unit: vti_r_ntransport_economics
+  url: https://liu.se/en/employee/marbo25
+  unit: li_u_economics
   active: true
   roles:
   - role: committee_member
@@ -526,7 +527,7 @@
   last_name: Geroliminis
   email: nikolas.geroliminis@epfl.ch
   url: http://people.epfl.ch/nikolas.geroliminis
-  unit: epfl_transportation_center
+  unit: epfl_civil_engineering_institute
   active: true
   roles:
   - role: committee_member

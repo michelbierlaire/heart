@@ -43,6 +43,10 @@
   url: https://liu.se/en/organisation/liu/itn/kts
   institution: li_u
   legacy_id: LINKTRANSP
+- id: li_u_economics
+  name: Economics (NEK)
+  url: https://liu.se/en/organisation/liu/iei/nek
+  institution: li_u
 - id: upc_department_of_civil_and_environmental_engineering
   name: Department of Civil and Environmental Engineering
   url: https://deca.upc.edu/en?set_language=en
@@ -231,6 +235,10 @@
   url: http://transport.epfl.ch/
   institution: epfl
   legacy_id: EPFLTRANSP
+- id: epfl_civil_engineering_institute
+  name: Civil Engineering Institute
+  url: https://www.epfl.ch/schools/enac/research/research-iic/
+  institution: epfl
 - id: university_of_southampton_trg
   name: Transportation Research Group
   acronym: TRG

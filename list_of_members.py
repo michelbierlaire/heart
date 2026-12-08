@@ -38,7 +38,9 @@ def extract_members(database: Path | str = "heart.db") -> pd.DataFrame:
     JOIN role AS r ON r.id = pr.role_id
     JOIN person AS p ON p.id = pr.person_id
     JOIN institution AS i ON i.id = pr.institution_id
-    LEFT JOIN unit AS u ON u.institution_id = i.id
+    LEFT JOIN unit AS u
+        ON u.id = p.unit_id
+        AND u.institution_id = i.id
     JOIN country AS c ON c.id = i.country_id
     WHERE r.name = 'institution_representative'
     ORDER BY c.iso2, i.name, representative
