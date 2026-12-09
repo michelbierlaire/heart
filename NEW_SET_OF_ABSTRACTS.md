@@ -31,7 +31,10 @@ docs/abstracts/
 ```
 
 Copy the PDFs into `docs/abstracts/2026/` (keeping the source copies until the
-site has been checked). Create `docs/abstracts/papers_2026.csv` with the
+site has been checked). The PDFs remain in the Git repository as build inputs;
+Jekyll excludes them from the GitHub Pages artifact to keep it within the
+hosting size limit. Generated PDF links point to the files on GitHub's raw
+content host. Create `docs/abstracts/papers_2026.csv` with the
 columns `authors,title,pdf_file,abstract,table_abstract`, mapping each source
 row to its PDF filename, for example `paper_1.pdf`. `build_site.py` uses the
 first three fields; the metadata extractor also uses the two abstract fields
@@ -79,15 +82,20 @@ build_tmp="$(mktemp -d)"
 repository’s `heart.db` unless you intend to replace it. The build regenerates
 the website pages and deletes generated `*.html` files under
 `docs/abstracts/` before recreating the article pages from all yearly CSVs.
-It preserves the PDFs and CSVs in that directory.
+It preserves the PDFs and CSVs in that directory and writes `docs/_config.yml`
+with the Jekyll rule that excludes PDF files from the deployed artifact.
 
 ## 6. Verify before publishing
 
 - Confirm the 2026 conference page lists all 231 papers and their authors.
 - Open several generated HTML abstract pages, including papers 79 and 190,
-  and check the displayed abstract and PDF download link.
-- Check that all 231 PDF links resolve and that the generated 2026 pages are
-  included in `docs/sitemap.xml`.
+  and check the displayed abstract and that each PDF download link points to
+  the matching file on `raw.githubusercontent.com`.
+- Check that all 231 PDF URLs resolve, that the generated 2026 pages are
+  included in `docs/sitemap.xml`, and that no PDFs are included in the Pages
+  artifact.
+- After publishing, confirm the GitHub Pages deployment succeeds and the
+  artifact stays below 1 GB.
 - Review `git status` and the diff for `data/paper_metadata.json`,
   `data/conferences.yml`, and generated `docs/` files. Keep unrelated changes
   out of the update.

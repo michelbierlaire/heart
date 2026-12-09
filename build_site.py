@@ -33,6 +33,22 @@ DATA = Path("data")
 CONTENT = DATA / "content.yml"
 PAPER_METADATA = DATA / "paper_metadata.json"
 SITE_URL = "https://heart-web.org"
+PDF_RAW_BASE_URL = (
+    "https://raw.githubusercontent.com/michelbierlaire/heart/main/docs/abstracts"
+)
+JEKYLL_CONFIG = """exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - abstracts/**/*.pdf
+"""
 
 
 def read_content() -> dict[str, Any]:
@@ -84,6 +100,10 @@ def esc(value: Any) -> str:
 
 def url_path(path: str) -> str:
     return "/".join(quote(part) for part in path.split("/"))
+
+
+def pdf_download_url(year: int, filename: str) -> str:
+    return f"{PDF_RAW_BASE_URL}/{year}/{url_path(filename)}"
 
 
 def link(label: Any, url: Any) -> str:
@@ -166,6 +186,7 @@ def clean_docs() -> None:
         (DOCS / "CNAME").write_text(
             cname.read_text(encoding="utf-8").rstrip("\r\n"), encoding="utf-8"
         )
+    (DOCS / "_config.yml").write_text(JEKYLL_CONFIG, encoding="utf-8")
 
 
 def logo_html(relative_root: str = "") -> str:
@@ -510,12 +531,13 @@ def render_conference(conf: dict[str, Any]) -> None:
         for org in conf.get("organizers", [])
     )
     conference_webpage = conference_webpage_html(conf)
+    conference_webpage_block = f"  {conference_webpage}" if conference_webpage else ""
 
     paper_rows = []
     metadata = load_paper_metadata(PAPER_METADATA)
     for p in papers:
         pdf_file = p.get("pdf_file", "")
-        pdf_path = url_path(f"abstracts/{year}/{pdf_file}")
+        pdf_path = pdf_download_url(year, pdf_file)
         landing_path = f"abstracts/{year}/{paper_page_filename(pdf_file, p.get('title', ''))}"
         pdf_exists = (ABSTRACTS / str(year) / pdf_file).exists()
         paper_title = esc(p.get("title"))
@@ -569,7 +591,7 @@ def render_conference(conf: dict[str, Any]) -> None:
     {flag_img(conf.get("country_code"))}
     {link(conf.get("venue"), conf.get("venue_url"))}
   </p>
-  {conference_webpage}
+{conference_webpage_block}
   <p class="mb-0"><strong>Organizers:</strong> {organizers}</p>
 </section>
 {papers_html}
@@ -590,14 +612,14 @@ def render_paper(
 ) -> str:
     year = int(conf["year"])
     pdf_file = paper.get("pdf_file", "")
-    pdf_path = quote(pdf_file)
+    pdf_path = pdf_download_url(year, pdf_file)
     landing_filename = paper_page_filename(pdf_file, paper.get("title", ""))
     landing_path = f"abstracts/{year}/{landing_filename}"
     canonical_url = f"{SITE_URL}/{landing_path}"
     authors = metadata.get("authors") or parse_author_names(paper.get("authors", ""), year)
     abstract = str(metadata.get("abstract") or "").strip()
     pdf_exists = bool(pdf_file) and (ABSTRACTS / str(year) / pdf_file).exists()
-    pdf_url = f"{SITE_URL}/abstracts/{year}/{url_path(pdf_file)}" if pdf_exists else ""
+    pdf_url = pdf_download_url(year, pdf_file) if pdf_exists else ""
     title = paper.get("title", "")
     conference_name = str(conf.get("name") or "")
     publication_year = str(year)
